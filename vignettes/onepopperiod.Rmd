@@ -88,7 +88,7 @@ Tmat <- L_elto %>%
   as.matrix()
 Tmat <- Tmat[,-4] #throw away the column for transitions to death
 N2 <- colSums(Tmat) #get the total number ... CHECK should be before 86
-Tmat <- sweep(Tmat[-4,], 1, N2, "/") #normalize to 1, discarding transitions FROM death
+Tmat <- sweep(Tmat[-4,], 2, N2, "/") #normalize to 1, discarding transitions FROM death
 # figure out how much reproduction happened in year 2 by looking at year 3
 # L_elto %>% 
 #   mutate(stage = factor(stage, levels=c("p","j","a","m")),
